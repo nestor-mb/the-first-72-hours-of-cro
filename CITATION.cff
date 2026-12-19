@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "Please cite the software and the accompanying preprint. Cite the ASOS dataset separately when reusing the data."
+type: software
+title: "Replication software for Can Cumulative A/B Dashboards Validate Early Predictions for Later Entrants?"
+version: "1.1"
+authors:
+  - family-names: Montilla
+    given-names: Néstor
+    affiliation: Independent researcher
+license: MIT
+keywords:
+  - online experiments
+  - partial identification
+  - cohort validation
+  - delayed outcomes
+preferred-citation:
+  type: generic
+  title: "Can Cumulative A/B Dashboards Validate Early Predictions for Later Entrants? Evidence from 43 ASOS Experiments"
+  authors:
+    - family-names: Montilla
+      given-names: Néstor
+      affiliation: Independent researcher
+  version: "1.1"
+  year: 2026
+  notes: "Exploratory preprint. Not peer reviewed."
+  license: CC-BY-4.0

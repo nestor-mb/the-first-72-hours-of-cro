@@ -1,0 +1,89 @@
+\input{style}
+\newcommand{\kind}{SUPPLEMENTARY MATERIAL}
+\hypersetup{pdftitle={Later entrants in A/B experiments. Supplementary methods and evidence}}
+\begin{document}
+\creditline
+\hd{S1}{Sharp bounds and computation}
+{\sffamily\color{slate}Supplement to \emph{Can Cumulative A/B Dashboards Validate Early Predictions for Later Entrants?} Equation and reference numbers refer to the paper.}
+\sub{Integer support under a finite checkpoint limit}
+For a single arm through $H$, create one vertex for each entrant and one for each observed first response. Connect an entrant to a response when their checkpoint times satisfy (3). A history is feasible exactly when a matching saturates all response vertices. Cloning the units in this argument is conceptual. The implementation uses aggregate capacities.
+
+\textbf{Claim.} For the history ending at $H$, every integer between the smallest and largest feasible $B$ is attainable.
+
+\textbf{Proof.} Consider matchings attaining the minimum and maximum. Their symmetric difference splits into alternating cycles and alternating paths. Each response vertex is matched in both histories, so every path has two entrant endpoints. Flipping any one component preserves saturation of responses. A cycle does not change the set of matched entrants. A path replaces one matched entrant with another, so the number of matched pre-cut entrants changes by at most one. That count is $s+B$, since every response by $d$ came from a pre-cut entrant. Flipping all components one at a time takes the first matching to the second and must visit every intermediate integer. \hfill$\square$
+
+This proof concerns the horizon used in (4). When later constraints are added, the objective counts only matches by $H$. We use direct optimization for that extension and do not rely on the integer-support claim there.
+\sub{Exact cross-arm enumeration}
+Let $[l_h,u_h]$ be the feasible integer support of $B_h$ under the one-day grid and $D=\lfloor\delta e_Te_C/10{,}000\rfloor$. For each integer $b\in[l_T,u_T]$ the control endpoints are
+\[
+ c_-(b)=\max\!\left(l_C,\left\lceil\frac{be_C-D}{e_T}\right\rceil\right),\quad
+ c_+(b)=\min\!\left(u_C,\left\lfloor\frac{be_C+D}{e_T}\right\rfloor\right).
+\]
+Skip empty intersections. With $B_T=b$, expression (1) increases in $B_C$. Its extrema over all remaining endpoint pairs are sharp because each accepted pair combines two realizable histories. Signs are evaluated by integer cross-products before rounding. All 86 arms have positive $e_h$ and $m_h$.
+
+\textbf{Independent feasibility check.} Send exactly $s+B$ units of flow to entries by $d$ and $y-B$ to entries after $d$, then route to eligible response nodes. A maximum flow of $S$ certifies the pair's arm count. We check 43 IDs, seven settings including unrestricted, two endpoints and two arms, or 1,204 checks including repetitions. We reverse the enumeration order and compare against exhaustive small examples.
+\newpage
+\hd{S2}{Additional checks and analysis history}
+\sub{Restriction on pending-unit completion shares}
+\tbl{lrrrrr}
+Cap (bp) & Forced hits & Forced misses & Both signs & Min. hits & Max. hits\\\midrule
+\input{figures/gap}\\
+\finish
+\captionx{Table S1}{All rows use the one-day grid through the target horizon. A hit is a strict sign match. All 43 experiments are feasible. The last row has no cross-arm restriction.}
+
+A cap of one bp restricts the difference in subsequent responses per 10,000 pending units to one. It need not reflect similar odds of response for comparable people. The mix of ages since entry can differ across arms. The observed margins admit $B=0$ separately for all 86 arms at $L=1$. This explains why even very tight caps are feasible. Setting $B=0$ only forbids responses crossing the cutoff from previously pending units. The stronger $L=0$ rule forbids \emph{all} transitions between readings.
+\sub{Complete-history incompatibility}
+\tbl{llrrrr}
+ID & Arm & Block (days) & Responses & Capacity & Min. $L$ (days)\\\midrule
+\input{figures/conflicts}\\
+\finish
+\captionx{Table S2}{A violating block per series at $L=1$. For a block beginning at $t_j$ and ending at $t_k$, capacity is total entry between $t_j-1$ and $t_k$, inclusive. Responses are the increments at readings $j$ through $k$.}
+For each block we find the shortest backward reach that could supply its demand. Taking the largest requirement over blocks and arms gives a necessary lower bound. We establish its sufficiency for each observed series by finding feasible flows at that limit. The resulting minimum is zero in 28 histories, half a day in three, one day in seven and larger in the five shown. This is a grid diagnostic and cannot identify actual delays.
+\sub{Earlier pilot}
+The pilot assessed the change in Brier loss from day 3 to day 7 for two Gaussian forecasts of a positive cumulative day-14 sign. Let $z$ be the observed contrast divided by its unpooled standard error, and $f$ elapsed days divided by 14. Forecasts were $\Phi(z/\sqrt{1-f})$ and $\Phi(z\sqrt{f/(1-f)})$. The mean loss reduction for the first minus the second was $-0.00790$. The audit's paired ID bootstrap (50,000 resamples, seed 11721) gave a 95\% percentile interval of $[-0.03231,0.01985]$. The criterion required a positive lower bound. This comparison assumes exchangeable independent IDs for resampling and does not resolve later-entrant outcomes.
+\newpage
+\hd{S3}{Row key for Figure 1}
+{\small Endpoints in percentage points at a one-day limit through $H$. Each pair of columns gives the low and high attainable value under the indicated cross-arm restriction. The final column tests compatibility of the one-day grid through the last available reading with separate arm allocations.}
+\begingroup\renewcommand{\arraystretch}{1.01}
+\tbl{rlrrrrr}
+ & &\multicolumn{2}{c}{Separate arms}&\multicolumn{2}{c}{10 bp cap}&Full history\\
+Rank & Experiment & Low & High & Low & High & Feasible\\\midrule
+\input{figures/rank}\\
+\finish
+\endgroup
+\captionx{Table S3}{Rows follow the width in the separate-arm model, largest first. The exact counts for the endpoints are in arms.csv and coupling.csv. Use counts for sign checks.}
+\newpage
+\hd{S4}{Data collection and replication}
+\sub{A minimal reporting procedure}
+\textbf{Before launch.} Define the randomization unit, what counts as enrollment, the binary response, the target cohort and the intended time scale. Document the treatment of late arrivals in the data system. A participant who never responds should remain in the denominator when observed under the agreed measurement definition.
+
+\textbf{At the forecast cutoff.} Archive the actual display time, data freshness, analysis version, denominators, response counts and forecast sign. Record the tie rule. A retrospectively updated dashboard may differ from what a forecaster saw.
+
+\textbf{At the horizon.} Count each unit once. Attribute each first response to the unit's enrollment cohort. For each arm, store $n,s,N,S,B$ and, for quality control, calculate $A$ directly. Check that the direct value equals $S-s-B$, that $0\le B\le n-s$, and that $0\le A\le N-n$. Report exclusions, losses to follow-up and changes in instrumentation.
+
+The included SQLite example \texttt{panel.sql} uses half-open continuous-time windows. Entry exactly at the cutoff belongs to the new cohort and events at the horizon are excluded. This corresponds to labeling each published checkpoint by the end of its preceding interval. In the discrete paper notation the first post-cut checkpoint has index time strictly greater than $d$. A platform using inclusive timestamps must align its event boundaries explicitly.
+
+\sub{Information and operating cost}
+The extra count per arm is sufficient given the margins. A process that already knows both rates can transmit the binary match in one bit. With separate deterministic, simultaneous fixed-length messages and public product supports, a known function-computation result [11] instead requires $\sum_h\lceil\log_2 R_h\rceil$ bits, where $R_h$ counts distinct comparison patterns against the other arm. Joint restrictions such as (4) can break the product assumption. These message sizes exclude the operational cost of linking and validating events.
+
+A decision to stop changes who can subsequently enroll. Retrospective sign reconstruction therefore supplies no counterfactual estimate of saved revenue, exposure or foregone wins. A prospective policy evaluation would need its own target, horizon, error costs and held-out periods.
+\sub{Replication map}
+\texttt{histories.py} reconstructs counts, matches and timing bounds. \texttt{extension.py} imposes the full series. \texttt{coupling.py} applies (4). \texttt{validate.py} checks the alternative integer network. The allocation files are sparse positive flows. Entrants left unassigned within an entry row have no response through the observation period. The standard-library script \texttt{verify\_witness.py} checks each signed history against the original CSV. See the accompanying README for the two verification commands, source attribution and checksum.
+\newpage
+\hd{S5}{Two exploratory challenges}
+\sub{How large can opposite contrasts be?}
+A sign change may have little operational relevance. We therefore ask whether, for a given magnitude $w>0$, one feasible history attains $\newd\le-w$ and another attains $\newd\ge w$. For each experiment we compare the two unrounded endpoints to these thresholds by exact integer arithmetic. We use the original one-day grid through the target reading. Each entry is a count out of 43.
+\tbl{lrrrrr}
+Cap (bp) & Both signs & 0.10 pp & 0.25 pp & 0.50 pp & 1.00 pp\\\midrule
+\input{figures/scale}\\
+\finish
+\captionx{Table S4}{Rows constrain the completion-share difference among pending units. Columns after the sign check set a minimum magnitude among later entrants. Each is a separate contrast. The magnitudes are illustrative and carry no claim of commercial relevance.}
+
+For example, the 10 bp row permits both signs in 28 cases. In each of those cases at least one direction falls short of a 0.10 pp magnitude. Some individual endpoints can still exceed that magnitude. The result cannot establish equivalence to zero.
+\sub{What if times fall between readings?}
+For a sensitivity model, let entries assigned to checkpoint $i$ occur anywhere in $(t_{i-1},t_i]$ and responses assigned to $j$ anywhere in $(t_{j-1},t_j]$, with $t_0=0$. Each unit may have its own times. A same-interval response is feasible even at zero lag. For $j>i$, an edge exists exactly when $t_{j-1}-t_i<L$. Necessity follows from the open left endpoint for responses. For sufficiency, take entry at $t_i$ and response halfway between $t_{j-1}$ and $\min(t_i+L,t_j)$. These choices can be made independently across units because the margins restrict counts only.
+
+With maximum lag zero, 41 experiments were feasible through $H$ and 28 through the last reading. At both 0.5 and 1 day, all 43 were feasible with both signs through $H$. When the full series was imposed, the corresponding counts were 38 of 43 at either positive limit. In every case the target remained the contrast through $H$. We allowed independent allocations across arms in this timing exercise.
+
+\band{The half-day result changes with the time model. The endpoint grid leaves 18 experiments with both signs possible. Within-interval timing allows both signs in all 43. The one-day result is stable across these two models. Neither model estimates how responses actually occurred.}
+\end{document}

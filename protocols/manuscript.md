@@ -1,0 +1,5 @@
+# Manuscript scope, 17 December 2026
+
+This is a retrospective paper based on known results. No public registration, new holdout or independent review is claimed. The earlier pilot and adversarial audit plans accompany this file. The primary paper concerns the sign for entrants after the first snapshot measured at the common closing snapshot. Exclude all sources with unclear reuse rights. Anchor figures and tables to the ASOS CSV and verify both allocation sets. The later-history analysis was developed after the audit plan.
+
+A post hoc objection is that independent arm allocations can imply very different aggregate completion fractions. Before computing a new sensitivity table, fix the one-day grid and restrict the absolute difference in completed shares of all pending units at the first snapshot to at most 1, 5, 10, 25, 50 and 100 basis points. Use exact integer comparisons, no imputation, and show incompatibility separately. These are assumption probes. A shared probability law would not force realized shares to meet these thresholds. Repeat with no restriction as a cross-check. Do not select one cap as the preferred data-generating process.

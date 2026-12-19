@@ -1,0 +1,176 @@
+\input{style}
+\newcommand{\kind}{PREPRINT}
+\begin{document}
+{\sffamily\fontsize{23}{26}\selectfont\bfseries\color{ink}Can Cumulative A/B Dashboards Validate Early Predictions for Later Entrants?\par}
+{\sffamily\Large\color{teal}Evidence from 43 ASOS Experiments\par}
+\vspace{4pt}\authorcredit
+{\sffamily\small\color{slate}Version 1.1 \quad · \quad Not peer reviewed \quad · \quad \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}\par}
+\sub{Abstract}
+{\small
+Can an early experiment result predict the direction of responses among subsequent entrants? In 43 retail experiments, the sign of a binary metric at 60 or 72 hours matched its cumulative sign near day 14 in 36 cases. Under nested enrollment and irreversible first responses, we constructed two histories for each experiment that reproduce every aggregate reading through the target horizon yet yield opposite signs for later entrants. We allowed up to one day between assigned entry and response checkpoints and separate allocations by arm. Limiting the difference in completion shares of initially pending units to ten basis points left 28 cases with both signs possible. None of those cases admitted differences of at least 0.10 percentage points in both directions. We provide verifiable allocations and specify a cohort count that would resolve the comparison.\par}
+{\small\sffamily\color{slate}\textbf{Keywords}\quad online experiments, partial identification, delayed outcomes, cohort validation, aggregate data\par}
+\sub{1 \quad Introduction}
+Consider a visitor who enters an experiment on day 2 and first responds on day 6. The response enters the dashboard after a day-3 prediction. The visitor belongs to the original cohort. Subtracting the earlier count from the closing count answers when responses appeared, while the forecaster may want to know when their authors entered.
+
+A team deciding how to interpret an interim result can legitimately ask whether the cumulative direction will persist. A second question is whether that direction will hold in a disjoint group of subsequent entrants. The distinction matters when retrospective evaluations inform how much traffic to allocate to promising treatments.
+
+We ask three questions. How often do the early and cumulative signs agree? Which signs for later entrants are compatible with the same aggregate history under explicit timing and cross-arm restrictions? Which additional arm count would allow a team to reconstruct the later-entrant contrast?
+
+Our contribution is an applied identification analysis. We supply alternative histories, stress-test their assumptions and describe a data collection procedure. We make no priority claim for the underlying matching or communication results.
+\newpage
+\hd{2}{Related work and study population}
+\sub{2.1 \quad What previous evaluations establish}
+Liu et al. [1] released cumulative checkpoints to support the analysis of online experiments, including replay of stopping rules. Zaidi et al. [2] compared day-7 recommendations with day-14 decisions in 345 experiments. Liu et al. [3] investigate stopping for futility. Such evaluations can use the eventual decision as their target. A later-entrant target additionally requires knowing which participants generated each subsequent response.
+
+Mahmoudzadeh et al. [4] distinguish a common calendar endpoint from a fixed follow-up window per person. Lindon and Kallus [5] study sequential inference with staggered entry and delayed outcomes. Monitoring error guarantees and recovery of an unreported cohort count address separate problems. A valid sequential test cannot reconstruct missing links from its error guarantee alone.
+
+Prior technical work on ASOS discusses maturation and overlapping observations when comparing interim and closing lifts [6]. Our analysis asks which later-entrant signs reproduce the complete sequence of published margins. It builds on deterministic ecological bounds [7, 8] and classical matching and flow arguments [9, 10]. The supplement explains their roles and the relevance of an existing distributed computation result [11].
+\sub{2.2 \quad Archive and inclusion}
+The \href{https://doi.org/10.17605/osf.io/64jsb}{ASOS Digital Experiments Dataset} [12] contains 24,153 rows, 78 experiment identifiers, 99 treatment comparisons and four metrics. It comes from one business unit. The dataset authors describe daily or half-day cumulative readings and report collection without early stopping [1]. The file omits individual entry and response times, the business interpretation of the metric, and each experiment's planned decision horizon.
+
+Table 1 describes the selection. We retained experiments with one treatment in the archive and used metric 1, the binary metric selected during the earlier pilot's coverage audit. We took the latest valid reading in $[a-0.5,a]$ days for each nominal day $a\in\{3,7,14\}$. This reproduces the pilot sample and prevents look-ahead at each reading. Day 7 is retained for comparability. All 43 otherwise eligible IDs also had this reading.
+\tbl{lr}
+Inclusion step & Experiment IDs\\\midrule
+All published experiments & 78\\
+Exactly one treatment & 61\\
+Valid early reading at 60 or 72 hours & 45\\
+Early, day-7 and day-14 windows available & 43\\
+All three readings at exact nominal times, sensitivity subset & 23\\
+\finish
+\captionx{Table 1}{Two IDs available at the first look, 591c2c and a1e2bf, ended at observed days 12.5 and 2.5. We do not impute outcomes or infer why coverage ended.}
+\newpage
+\hd{3}{Targets and identification}
+\sub{3.1 \quad Observed signs}
+Let $d$ and $H$ denote the actual early and target readings, in elapsed days. For arm $h\in\{T,C\}$ write $n_h(t)$ for total units and $s_h(t)$ for total responses. We use the treatment-minus-control convention
+\[
+ \cum(t)=\frac{s_T(t)}{n_T(t)}-\frac{s_C(t)}{n_C(t)},\qquad
+ g=\sgn\{\cum(d)\}.
+\]
+A match requires $g\Delta>0$ for the target $\Delta$. A tie fails this strict criterion. Positive denotes the numerical direction of the published metric. The archive does not establish its desirability or the decision a team took.
+
+We rounded elapsed times to seven decimal places. For each retained arm we checked positive integer counts, means within the unit interval and nonnegative variances. We recovered counts as $s=\mathrm{round}(n\bar x)$, requiring $|n\bar x-s|<10^{-5}$ and $|v-\bar x(1-\bar x)|<10^{-8}$. The pilot also required a positive combined standard error. These checks support a binary representation. They cannot establish that the same units persist over time.
+\sub{3.2 \quad A later-entrant target}
+Omit arm subscripts temporarily. Write $(n,s)$ at $d$ and $(N,S)$ at $H$. Assume nested enrollment, stable arms, one irreversible first response per unit at most, and no corrections. Set $e=n-s$, $m=N-n>0$ and $y=S-s$. Of the $y$ additional responses, let $B$ be the number from previously enrolled units still pending at $d$. Let $A$ count responses from entrants after $d$ and through $H$. Then
+\[
+ A=y-B,\qquad
+ \newd=\frac{y_T-B_T}{m_T}-\frac{y_C-B_C}{m_C}.
+ \tag{1}
+\]
+Every later entrant is measured at the same $H$. Follow-up varies with entry date. The estimand is a realized difference of proportions. A causal effect would need additional assumptions about assignment, post-treatment inclusion and measurement.
+\sub{3.3 \quad Bounds without a delay limit}
+Given a feasible pre-cut history, define $r=\max_{d\le t\le H}\{s(t)-s-[n(t)-n]\}$ over observed readings. The value at $d$ is zero. Then
+\[
+ r\le B\le\min(e,y),\qquad \max(0,y-e)\le A\le y-r. \tag{2}
+\]
+By each reading, the number of additional responses exceeding new entries must come from earlier entrants. Conversely, assign the first $B$ additional responses to previously pending units and the remaining responses to new entrants. Every prefix has enough eligible units by the definition of $r$. This construction allows response at entry. With just two readings the result reduces to a fixed-margin table bound [7, 8].
+\sub{3.4 \quad Use of artificial intelligence}
+{\small OpenAI ChatGPT and Codex contributed to literature searches, research design, mathematical reasoning, analysis, software development, interpretation, drafting and revision. The tools also simulated critical readings. Figures were computed from tables in Python. Computational checks use the same archive and do not constitute independent scientific review.\par}
+\newpage
+\hd{4}{Timing and cross-arm restrictions}
+\sub{4.1 \quad A discrete observation model}
+Let $t_1<\cdots<t_J$ be the available checkpoints. Treat arrivals and first responses observed between readings as occurring at the right endpoint. A nonnegative integer $x_{ij}$ counts units entering at $t_i$ and first responding at $t_j$. An edge is eligible if $0\le t_j-t_i\le L$. With increments measured from zero, require
+\[
+ \sum_j x_{ij}\le n(t_i)-n(t_{i-1}),\qquad
+ \sum_i x_{ij}=s(t_j)-s(t_{j-1}).                         \tag{3}
+\]
+Unused capacity represents units without a response by the last constrained reading. Minimize and maximize $A=\sum_{i,j:\ t_i>d,\ t_j\le H}x_{ij}$ separately by arm. The network has integer capacities. We checked integrality numerically and verified the exported allocations against the original data using integer counts and rational comparisons.
+
+The timing grid uses $L\in\{0,0.5,1,2,3,5,7,14\}$ days. For $L=0$ a unit can first respond only at its entry checkpoint. At $L=1$ the allowed distance is one day between assigned checkpoints. Individual timestamps are unavailable. A failed constraint can reflect coarsening or changes in reporting. The grid does not estimate individual response times. Supplement S5 lets times vary within intervals.
+
+For independent feasible choices across arms, the lower endpoint of (1) uses the smallest treatment $A$ and largest control $A$, and the upper endpoint reverses these choices. We distinguish a forced match, a forced mismatch, both strict signs, and an incompatible model. The first three categories exhaust the feasible cases reported here. In general an attainable boundary tie requires separate handling.
+\sub{4.2 \quad How much can the two arms differ?}
+In an exploratory analysis added during manuscript preparation, we keep $L=1$ through $H$ and impose
+\[
+ \left|B_T/e_T-B_C/e_C\right|\le \delta/10{,}000.       \tag{4}
+\]
+The denominators include \emph{all} pending units at $d$, even those too old to respond under the grid. We examine 1, 5, 10, 25, 50 and 100 basis points (bp). This restriction links realized fractions. Randomization alone does not imply it, and the treatment could change timing.
+
+We enumerate each admissible integer $B_T$ and intersect the corresponding interval for $B_C$ with the control support. Its endpoints suffice by monotonicity of (1). Supplement S1 proves that intermediate integers are attainable through $H$. A second integer flow implementation checks both extrema at every cap.
+\band{The bounds describe compatible allocations. They carry no probability weights. A narrow or wide interval says how much the chosen restrictions determine, given these exact published margins.}
+\newpage
+\hd{5}{Results}
+\sub{5.1 \quad Cumulative agreement changes with the target}
+The early and day-14 cumulative signs agreed in 36 of 43 experiments (83.7\%). Seventeen stayed positive and 19 stayed negative. Four changed from positive to negative and three from negative to positive. There were no ties at these two readings. The early sign agreed in 16 of 19 cases read at 60 hours and 20 of 24 read at 72 hours. The target reading was at 13.5 days in 19 cases and at 14 days in 24.
+
+Day 7 agreed with day 14 in 37 cases, correcting five day-3 errors and introducing four. Among 23 experiments with all readings at exact nominal times, the early sign agreed with day 14 in 20. The original pilot's relative Brier improvement criterion was unmet (Supplement S2). These comparisons concern the cumulative target.
+
+On the same 35 IDs with a day-28 reading, early agreement fell from 29 against day 14 to 24 against day 28. Across all 43 IDs it was 27 against the last available reading, whose median time was 42.5 days. The last reading does not define a common endpoint.
+\sub{5.2 \quad Feasible signs among later entrants}
+Table 2 summarizes timing sensitivity. The 43 experiments supplied 796 paired arm readings through $H$. Across 86 arms, later enrollment ranged from 50,069 to 16,615,449 units, with median 1,905,135. Cumulative totals and response counts were nondecreasing. With $L=0$, the number of pending units fell at some point in two experiments, ruling out that model. Of the other 41, the early sign matched the later-entrant sign in 27, compared with 34 cumulative matches on those same IDs.
+\tbl{rrrrr}
+$L$ (days) & Feasible IDs & Fewest matches & Most matches & Median width (pp)\\\midrule
+\input{figures/lag}\\
+\finish
+\captionx{Table 2}{Each row uses only compatible experiments and allows separate arm allocations. Widths are differences between attainable endpoints in percentage points (pp). A half-day limit leaves 18 cases unresolved even though the median width is zero.}
+\sub{5.3 \quad The one-day result}
+All 43 experiments admit strictly negative and strictly positive later-entrant differences when $L=1$. The upper endpoint closest to zero is $+0.199$ pp and the lower endpoint closest to zero is $-0.202$ pp. If feasible histories can also be chosen freely across experiments, any total from 0 to 43 matches is attainable. No probability is assigned to these histories. At $L=14$ all arm endpoints coincide with (2).
+\newpage
+\hd{6}{Two histories with identical readings}
+In experiment \texttt{036afc}, the cumulative difference was $-0.079$ pp on day 3 and $-0.143$ pp on day 14. Table 3 illustrates why the later-entrant direction remains open (Figure 1). The full allocations also satisfy all intermediate readings.
+\tbl{lrr}
+Quantity & Treatment & Control\\\midrule
+Enrolled by day 3, $n$ & 314,676 & 315,689\\
+Responses by day 3, $s$ & 50,662 & 51,075\\
+Additional entrants, $m$ & 295,217 & 295,205\\
+Additional responses, $y$ & 165,077 & 165,893\\
+Feasible $B$ at $L=1$ & 0 to 16,400 & 0 to 16,586\\
+\finish
+\captionx{Table 3}{One experiment with a negative early sign. Counts refer to the first 14 days. The final row is derived from all available readings through day 14.}
+With $B_T=16{,}400$ and $B_C=0$, equation (1) gives $148{,}677/295{,}217-165{,}893/295{,}205$, or $-5.834$ pp. With $B_T=0$ and $B_C=16{,}586$, it gives $165{,}077/295{,}217-149{,}307/295{,}205$, or $+5.340$ pp. The two allocations disagree about who responded. They agree on every published count through the horizon.
+
+\includegraphics[width=\linewidth]{figures/ranges.pdf}
+\captionx{Figure 1}{Attainable extremes for later entrants. Both panels require at most one day between assigned readings. Panel B also caps the difference in pending-unit completion shares. In the example above, a 10 bp cap gives $[-0.368,-0.177]$ pp. The lines span extrema on a discrete set. Supplement S3 identifies each row.}
+\newpage
+\hd{7}{Sensitivity to additional restrictions}
+\sub{7.1 \quad Similar completion shares across arms}
+Figure 2 holds the target horizon and timing grid fixed. All 43 experiments remain feasible at every cap in (4). With a one-basis-point cap, 26 matches and eight mismatches are forced, leaving nine experiments with both signs possible. At 10 bp, 14 matches and one mismatch remain forced. The potential number of matches ranges from 14 to 42. For \texttt{c74b98}, the early sign is negative, but at 10 bp every later-entrant contrast lies between $+0.135$ and $+0.255$ pp after rounding.
+
+\includegraphics[width=\linewidth]{figures/sensitivity.pdf}
+\captionx{Figure 2}{All bars contain the same 43 experiments. One basis point equals 0.01 percentage points. The sensitivity grid has no empirical calibration. A very tight cap can settle a sign by assumption.}
+
+\textbf{Does a reversal have to be large?} With separate arm allocations, all 43 experiments allow contrasts reaching at least 0.10 pp in each direction. With a 10 bp cap on the completion-share gap, none do, despite 28 allowing both signs. The two thresholds concern different populations (Supplement S5).
+\sub{7.2 \quad Do later readings rule out the proposed histories?}
+We added an exploratory check after the original audit plan. We kept the target fixed at $H$ and required each allocation to reproduce all 2,586 paired readings through the last available snapshot. The one-day model became infeasible in five experiments. Both signs remained attainable in the other 38 under separate arm allocations. The five failures carry no verdict about forecast accuracy.
+
+For example, the treatment arm of \texttt{036afc} records 91,960 additional responses at day 44.5. Only 22,647 entries fall within its permitted one-day window. Any allocation would have to assign more first responses than eligible entrants. This invalidates an extrapolation of the one-day model to that entire series. It leaves intact the two constructions through day 14.
+
+For a separate compatibility exercise, we allowed each experiment the larger of one day and its shortest feasible grid limit. All 43 complete series then allowed both signs. The five increased limits range from 2 to 19 days (Supplement S2). They were chosen using future observations and must be excluded from a live forecasting rule.
+\newpage
+\hd{8}{Implications and limitations}
+\sub{8.1 \quad What an experimentation platform can record}
+At prediction time, lock the prediction, cohort boundary, horizon, outcome definition, arm assignment and data version. At close, report the number of units already enrolled and still pending at the cutoff that first responded by the horizon, separately by arm. Together with the ordinary cumulative counts, this supplies $B_T$ and $B_C$ in (1). A platform can also return the two later-entrant counts directly.
+
+This count is sufficient for reconstruction under the stated model. Computing it requires stable linkage or an equivalent cohort label upstream. A platform should check duplicate identities, observation coverage, event ordering, arm switching and corrections before applying the identity. If the business target is response within seven days of entry, each included entrant needs seven days of follow-up. A single common close gives the most recent entrants less time.
+
+Where granular events cannot leave a protected environment, a central service could calculate the comparison internally. If only bounds on $B$ can be disclosed, propagate the bounds and label the sign unresolved when both directions remain possible. Suppression or statistical noise in the published margins would require a model for those mechanisms.
+\sub{8.2 \quad Threats to interpretation}
+\textbf{Selection and dependence.} The archive covers one unit of one retailer, a single anonymous metric and a selected set of experiments with usable readings. Individuals may recur across IDs. Our main results describe a finite collection of compatible allocations. They require no sampling independence across IDs. Generalizing match frequencies would require a sampling design and a dependence analysis.
+
+\textbf{Model dependence.} Monotone counts do not prove stable membership. Batch updates, delayed logging, coding changes or removals can mimic first responses. The observation grid collapses within-interval order. The cap in (4) can exclude realistic treatment effects on timing. The archive cannot rank these explanations by plausibility.
+
+\textbf{Research process.} The later-entrant analysis grew out of an earlier pilot with known outcomes. The timing limits and cross-arm caps lack prospective validation. We report the full grids and avoid selecting a preferred specification on the basis of its match rate. We have no linked ASOS outcomes against which to score a particular reconstruction.
+\sub{9 \quad Conclusion}
+In this archive the early sign often agreed with a later cumulative reading. When the target changes to later entrants, the same aggregate data allow opposite answers under a one-day checkpoint model. Restrictions on the similarity of arm completion shares change that result materially. Recording the cohort origin of additional responses would let teams evaluate early predictions directly. These data alone cannot establish how long an experiment should run or what stopping would save.
+\newpage
+\hd{10}{Research materials and references}
+\sub{Availability and disclosures}
+{\small
+The accompanying package includes the source CSV [12], scripts, earlier local plans, generated tables, figures, allocation certificates and a verifier that reads the source directly. The ASOS data are reused under \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Our transformations select metric 1, restrict horizons and arms, recover counts, and derive feasible allocations. The examples describe possible data histories and should not be attributed to ASOS as actual participant records.
+
+This working paper is a retrospective methods study. There was no new participant recruitment, intervention or external peer review. The analysis is exploratory. The earlier plans were local and do not constitute a public preregistration. The selected licenses are \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0} for the article and supplement and MIT for the original code.\par}
+\sub{References}
+\begingroup\small\setlength{\parskip}{4pt}
+\refx{1}{Liu, C. H. B., Cardoso, Â., Couturier, P. \& McCoy, E. J. (2021). Datasets for Online Controlled Experiments. \emph{NeurIPS Datasets and Benchmarks}. arXiv:2111.10198v2, 2022 revision.}{https://arxiv.org/abs/2111.10198v2}
+\refx{2}{Zaidi, A., Friedberg, R., Khan, S., Leow, Y.-Y., Soneji, M., Nassif, H. \& Mudd, R. (2025). Bayesian Predictive Probabilities for Online Experimentation. arXiv:2511.06320v1.}{https://arxiv.org/abs/2511.06320v1}
+\refx{3}{Liu, Y., Wan, R., Huang, Y., McQueen, J. M., Hains, D., Gu, J. \& Song, R. (2025). Know When to Fold: Futility-Aware Early Termination in Online Experiments. \emph{The Web Conference}. doi:10.1145/3701716.3715241.}{https://doi.org/10.1145/3701716.3715241}
+\refx{4}{Mahmoudzadeh, A., Liu, S., Sadeghi, S., Li, P. L. \& Gupta, S. (2020). Bias Variance Tradeoff in Analysis of Online Controlled Experiments. arXiv:2009.05015.}{https://arxiv.org/abs/2009.05015}
+\refx{5}{Lindon, M. \& Kallus, N. (2026). Design-Based Anytime-Valid Inference for Randomized Experiments with Delayed Outcomes and Staggered Entry. arXiv:2603.25971v2.}{https://arxiv.org/abs/2603.25971v2}
+\refx{6}{ShuklaA11 (2026). SplitLab, WRITEUP, §6.5. Technical repository, revision 4f20820.}{https://github.com/ShuklaA11/splitlab/blob/4f208207f00d3fe0694909b9a5978dc3e83e0fe1/WRITEUP.md}
+\refx{7}{Duncan, O. D. \& Davis, B. (1953). An Alternative to Ecological Correlation. \emph{American Sociological Review} 18, 665--666. doi:10.2307/2088122.}{https://doi.org/10.2307/2088122}
+\refx{8}{Jiang, W., King, G., Schmaltz, A. \& Tanner, M. A. (2018). Ecological Regression with Partial Identification. arXiv:1804.05803v2, §3.1.}{https://arxiv.org/abs/1804.05803v2}
+\refx{9}{Hall, P. (1935). On Representatives of Subsets. \emph{Journal of the London Mathematical Society} s1-10, 26--30. doi:10.1112/jlms/s1-10.37.26.}{https://doi.org/10.1112/jlms/s1-10.37.26}
+\refx{10}{Ford, L. R., Jr. \& Fulkerson, D. R. (1956). Maximal Flow Through a Network. \emph{Canadian Journal of Mathematics} 8, 399--404. doi:10.4153/CJM-1956-045-5.}{https://doi.org/10.4153/CJM-1956-045-5}
+\refx{11}{Kowshik, H. \& Kumar, P. R. (2012). Optimal Function Computation in Directed and Undirected Graphs. \emph{IEEE Transactions on Information Theory}. doi:10.1109/TIT.2012.2188883.}{https://arxiv.org/abs/1105.0240}
+\refx{12}{Liu, C. H. B., Cardoso, Â., Couturier, P. \& McCoy, E. J. ASOS Digital Experiments Dataset. Open Science Framework. doi:10.17605/OSF.IO/64JSB.}{https://doi.org/10.17605/osf.io/64jsb}
+\endgroup
+\end{document}

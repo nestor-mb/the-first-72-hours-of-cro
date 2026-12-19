@@ -1,0 +1,5 @@
+# Prepublication sensitivity notes, 17 December 2026
+
+All version 1.0 results are known. These are exploratory checks for a revised preprint, never a new primary hypothesis. Retain the original grid. Under separate arm allocations, compare checkpoint assignment with unknown event times within right-closed intervals, from experiment start. Allow the same instant for a response at entry. If the event is in a later interval j, an entry in interval i can contribute exactly when the preceding checkpoint of j minus the end of i is strictly below the delay cap. Test 0, 0.5 and 1 day through H and the full history, holding the outcome fixed at H. Compare the feasible sets, with exact integer certificates at one day.
+
+Use the pre-existing one-day and cross-arm results to count IDs that admit both a negative contrast at or below minus w and a positive contrast at or above w. Use 0.10, 0.25, 0.50 and 1.00 percentage points, together with the original strict sign check. These thresholds describe the numerical scale of uncertainty, not minimum commercially valuable effects.
