@@ -9,6 +9,8 @@ python extension.py
 python verify_witness.py --full
 python coupling.py
 python stress.py
+python breakdown.py
+python linked.py
 python validate.py
 python check_sql.py
 python plots.py

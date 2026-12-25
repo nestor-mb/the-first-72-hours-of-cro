@@ -1,0 +1,11 @@
+d,H,scenario,windows,early_cum,early_new,cum_new,inc_new,settled_0,wrong_0,settled_0.1,wrong_0.1
+3,14,"No effect, actual customers split at random",48,57.5986,49.7868,72.2949,72.1698,,,,
+3,14,No effect,48,57.6946,49.8375,71.6399,71.4958,4.8,2.17014,0,0
+3,14,"Same effect, all entrants",48,88.6562,88.2687,99.5167,99.5125,98.6667,0.350507,0,0
+3,14,Effect reverses for later entrants,48,74.8316,11.9333,22.0732,32.3104,17.7125,89.3907,0,0
+3,14,Treatment also speeds up responses,48,95.5112,99.4771,95.6029,0.522917,91.1229,99.4261,0,0
+7,28,"No effect, actual customers split at random",48,57.1294,49.4445,73.1985,71.8982,,,,
+7,28,No effect,48,57.4095,50.3042,73.5947,72,6.97083,2.06216,0,0
+7,28,"Same effect, all entrants",48,95.5083,95.4562,99.9479,99.9479,99.9958,0.0520855,0,0
+7,28,Effect reverses for later entrants,48,74.4367,4.33958,25.1131,39.2208,23.5521,81.5834,0,0
+7,28,Treatment also speeds up responses,48,98.852,99.925,98.8603,0.0770833,63.0833,99.8811,0,0

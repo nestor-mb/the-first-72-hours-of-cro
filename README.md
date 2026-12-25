@@ -2,7 +2,7 @@
 
 **Can an early A/B test result predict which group will lead among people who join later?**
 
-[Néstor Montilla](https://github.com/nestor-mb) · Independent researcher · Preprint v1.1 · Not peer reviewed
+[Néstor Montilla](https://github.com/nestor-mb) · Independent researcher · Preprint v2.0 · Not peer reviewed
 
 [Read the paper](publication/manuscript.pdf) · [Supplement](publication/supplement.pdf) · [Resumen en español](publication/resumen.pdf) · [Reproduce the study](REPRODUCING.md) · [Cite](#citation)
 
@@ -14,16 +14,34 @@ Consider two shoppers who both respond on Thursday. One entered on Tuesday, befo
 
 | Question | Finding |
 | --- | --- |
-| Did the early order persist near day 14? | In 17 tests the variant stayed ahead, in 19 the control stayed ahead, and in 7 the order reversed. |
-| Did it persist at the last available reading? | In 27 of 43 tests. The last observation time varied across tests. |
-| Could the same data support opposite answers for later entrants? | Yes, in all 43 tests under the one-day checkpoint model with separate allocations by group through the two-week horizon. |
-| What if the two groups had very similar response rates among participants still pending at the cutoff? | With a maximum gap of 0.10 percentage points, 28 tests still allowed either group to lead among later entrants. |
+| Did the early order persist near day 14? | In 36 of 43 tests. Shared participants alone would give about 29 under a simple no-effect benchmark. |
+| Could the same data support opposite answers for later entrants? | Yes, in all 43 tests under the one-day checkpoint model. That requires very uneven histories: in the median test, 3.0% of pending participants respond late in one group and none in the other. |
+| How different must the groups be to reverse the sign suggested by the dashboard? | At most 5.4 basis points in late completion for half of the tests, with delays of up to one day. |
+| When is that more than chance would produce? | In 24 tests with delays of up to one day and in 9 with any delay, **if** treatment leaves late completion unchanged. |
+| Are delays really that short? | Not always. In 11 tests some later responses must come from earlier entrants, whatever the allocation. |
+
+![Ratio of the breakdown gap to the chance allowance for 43 experiments. With delays up to one day, 24 ratios exceed 1. With any delay, 9 do.](figures/breakdown.png)
+
+Each row is one experiment. Beyond 1, chance alone is an unlikely source of reversal. [Results by experiment](results/breakdown.csv)
+
+## What linked records show
+
+ASOS cannot say how often an aggregate comparison is wrong. We used purchase records from another retailer, where entry dates and delays are observed, and simulated the test groups.
+
+- **Most added responses came from the old cohort.** In the median window, customers enrolled by day 3 supplied 56% of the responses added by day 14.
+- **Overlap manufactures agreement.** With no effect, early and cumulative signs agreed in 58% of draws. The early sign predicted later entrants no better than a coin.
+- **Aggregate rules can fail badly.** When treatment sped up responses, the dashboard increment had the wrong sign for later entrants in more than 99% of draws.
+
+[Results](results/linked.csv) · [Observed windows](results/linked_windows.csv)
+
+<details>
+<summary>Results by cap from version 1.1</summary>
 
 ![Number of experiments allowing either group to lead among later entrants. From no cap to the tightest cap, the counts are 43, 39, 38, 33, 28, 20 and 9 out of 43.](docs/overview.png)
 
-Each column tracks one experiment. Every row uses the same published counts. Only the assumed limit on the gap between groups changes. The archive cannot establish which limit is realistic. [Results by experiment](results/coupling.csv) · [Chart code](docs/overview.py)
+Every row uses the same published counts. Only the assumed limit on the gap between groups changes. The breakdown gap of each experiment reproduces all of these classifications. [Results by experiment](results/coupling.csv) · [Chart code](docs/overview.py)
 
-**How large could the difference be?** Under the 0.10-point cap among pending participants, none of those 28 tests allowed both a lead of at least 0.10 points for A and a lead that large for B among new participants. An uncertain direction can involve a small difference.
+</details>
 
 ## How the analysis works
 
@@ -33,13 +51,13 @@ The analysis asks which entry and response histories can reproduce **every publi
 
 The one-day limit applies to assigned measurement times. Actual individual delays are unknown. When we also require the model to fit readings beyond the two-week horizon, five experiments violate that limit. The other 38 still allow both directions with separate allocations by group.
 
-[Worked example on page 6](publication/manuscript.pdf) · [Feasible ranges](figures/ranges.pdf) · [Sensitivity analyses](figures/sensitivity.pdf) · [Data dictionary](REPRODUCING.md#data-dictionary)
+[Worked example in section 6.4](publication/manuscript.pdf) · [Feasible ranges](figures/ranges.pdf) · [Sensitivity analyses](figures/sensitivity.pdf) · [Data dictionary](REPRODUCING.md#data-dictionary)
 
 ## A practical change for experimentation teams
 
 Record the forecast when it is made. At the closing horizon, count **how many participants already enrolled but still pending at forecast time first responded afterwards**, separately for A and B. Subtract that count from the increase in responses in each group. Divide by the number of new entrants in that group.
 
-This requires stable participant identifiers and consistent reporting. The [SQL example](panel.sql) illustrates the calculation on linked events. Its [tests](check_sql.py) use illustrative data. The ASOS file contains aggregate observations only.
+This requires stable participant identifiers and consistent reporting. The [SQL example](panel.sql) illustrates the calculation on linked events. Its [tests](check_sql.py) use illustrative data. With participant-level data this is a filter on entry date. If only cumulative counts survive, report the increment with its breakdown gap and state the assumption about response timing.
 
 > This exploratory analysis cannot establish a 72-hour stopping rule, a causal winner, or the revenue impact of a decision. The business meaning of the anonymous metric is unknown.
 
@@ -65,10 +83,10 @@ The [reproduction guide](REPRODUCING.md) covers the input data, validation check
 
 ## Citation
 
-Montilla, N. *Can Cumulative A/B Dashboards Validate Early Predictions for Later Entrants? Evidence from 43 ASOS Experiments*. Preprint, version 1.1. [Citation metadata](CITATION.cff) · [BibTeX](docs/citation.bib)
+Montilla, N. *Can Cumulative A/B Dashboards Validate Early Predictions for Later Entrants? Breakdown Gaps in 43 ASOS Experiments and a Check with Linked Records*. Preprint, version 2.0. Preprint, version 1.1. [Citation metadata](CITATION.cff) · [BibTeX](docs/citation.bib)
 
-**Source data** · C. H. Bryan Liu, Ângelo Cardoso, Paul Couturier and Emma J. McCoy. [ASOS Digital Experiments Dataset](https://doi.org/10.17605/osf.io/64jsb), CC BY 4.0. [Dataset paper](https://arxiv.org/abs/2111.10198v2).
+**Source data** · Daqing Chen. [Online Retail](https://doi.org/10.24432/C5BW33), UCI Machine Learning Repository, CC BY 4.0 · C. H. Bryan Liu, Ângelo Cardoso, Paul Couturier and Emma J. McCoy. [ASOS Digital Experiments Dataset](https://doi.org/10.17605/osf.io/64jsb), CC BY 4.0. [Dataset paper](https://arxiv.org/abs/2111.10198v2).
 
-**Research process** · The later-entrant question arose after an exploratory pilot. The [local protocols](protocols/) document that sequence. There was no public preregistration. OpenAI ChatGPT and Codex contributed to literature searches, research design, mathematics, analysis, software, interpretation, writing and revision. Section 3.4 describes their use. Computational checks provide no independent peer review.
+**Research process** · The later-entrant question arose after an exploratory pilot. The [local protocols](protocols/) document that sequence. There was no public preregistration. OpenAI ChatGPT and Codex contributed to literature searches, research design, mathematics, analysis, software, interpretation, writing and revision. Anthropic's Claude reviewed version 1.1 and wrote the breakdown analysis, the linked check and the revised text of version 2.0. Section 3.4 describes their use. Computational checks provide no independent peer review.
 
 **Reuse** · The article, supplement, summary and original figures use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The original code uses [MIT](LICENSE). The ASOS source keeps its own CC BY 4.0 attribution. See [rights by component](RIGHTS.md).

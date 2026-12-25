@@ -32,6 +32,9 @@ Cap (bp) & Forced hits & Forced misses & Both signs & Min. hits & Max. hits\\\mi
 \captionx{Table S1}{All rows use the one-day grid through the target horizon. A hit is a strict sign match. All 43 experiments are feasible. The last row has no cross-arm restriction.}
 
 A cap of one bp restricts the difference in subsequent responses per 10,000 pending units to one. It need not reflect similar odds of response for comparable people. The mix of ages since entry can differ across arms. The observed margins admit $B=0$ separately for all 86 arms at $L=1$. This explains why even very tight caps are feasible. Setting $B=0$ only forbids responses crossing the cutoff from previously pending units. The stronger $L=0$ rule forbids \emph{all} transitions between readings.
+
+\includegraphics[width=\linewidth]{figures/sensitivity.pdf}
+\captionx{Figure S1}{Table S1 as counts of 43 experiments. One basis point equals 0.01 percentage points. A very tight cap can settle a sign by assumption. With a 10 bp cap, every contrast for \texttt{c74b98} lies between $+0.135$ and $+0.255$ pp although its early sign is negative.}
 \sub{Complete-history incompatibility}
 \tbl{llrrrr}
 ID & Arm & Block (days) & Responses & Capacity & Min. $L$ (days)\\\midrule
@@ -68,7 +71,7 @@ The extra count per arm is sufficient given the margins. A process that already 
 
 A decision to stop changes who can subsequently enroll. Retrospective sign reconstruction therefore supplies no counterfactual estimate of saved revenue, exposure or foregone wins. A prospective policy evaluation would need its own target, horizon, error costs and held-out periods.
 \sub{Replication map}
-\texttt{histories.py} reconstructs counts, matches and timing bounds. \texttt{extension.py} imposes the full series. \texttt{coupling.py} applies (4). \texttt{validate.py} checks the alternative integer network. The allocation files are sparse positive flows. Entrants left unassigned within an entry row have no response through the observation period. The standard-library script \texttt{verify\_witness.py} checks each signed history against the original CSV. See the accompanying README for the two verification commands, source attribution and checksum.
+\texttt{histories.py} reconstructs counts, matches and timing bounds. \texttt{extension.py} imposes the full series. \texttt{coupling.py} applies (4). \texttt{validate.py} checks the alternative integer network. \texttt{breakdown.py} computes (5), (6), the overlap benchmark and the carry-over in Table S5. \texttt{linked.py} runs the check with purchase records. The allocation files are sparse positive flows. Entrants left unassigned within an entry row have no response through the observation period. The standard-library script \texttt{verify\_witness.py} checks each signed history against the original CSV. See the accompanying README for the two verification commands, source attribution and checksum.
 \newpage
 \hd{S5}{Two exploratory challenges}
 \sub{How large can opposite contrasts be?}
@@ -79,11 +82,41 @@ Cap (bp) & Both signs & 0.10 pp & 0.25 pp & 0.50 pp & 1.00 pp\\\midrule
 \finish
 \captionx{Table S4}{Rows constrain the completion-share difference among pending units. Columns after the sign check set a minimum magnitude among later entrants. Each is a separate contrast. The magnitudes are illustrative and carry no claim of commercial relevance.}
 
-For example, the 10 bp row permits both signs in 28 cases. In each of those cases at least one direction falls short of a 0.10 pp magnitude. Some individual endpoints can still exceed that magnitude. The result cannot establish equivalence to zero.
+For example, the 10 bp row permits both signs in 28 cases. In each of those cases at least one direction falls short of a 0.10 pp magnitude. Some individual endpoints can still exceed that magnitude. The result cannot establish equivalence to zero. It also follows largely from arithmetic. By (5), a cap $\delta$ moves the contrast by about $\rho_h\delta$ in each direction, and no arm in this sample has $\rho_h$ above 0.90.
 \sub{What if times fall between readings?}
 For a sensitivity model, let entries assigned to checkpoint $i$ occur anywhere in $(t_{i-1},t_i]$ and responses assigned to $j$ anywhere in $(t_{j-1},t_j]$, with $t_0=0$. Each unit may have its own times. A same-interval response is feasible even at zero lag. For $j>i$, an edge exists exactly when $t_{j-1}-t_i<L$. Necessity follows from the open left endpoint for responses. For sufficiency, take entry at $t_i$ and response halfway between $t_{j-1}$ and $\min(t_i+L,t_j)$. These choices can be made independently across units because the margins restrict counts only.
 
 With maximum lag zero, 41 experiments were feasible through $H$ and 28 through the last reading. At both 0.5 and 1 day, all 43 were feasible with both signs through $H$. When the full series was imposed, the corresponding counts were 38 of 43 at either positive limit. In every case the target remained the contrast through $H$. We allowed independent allocations across arms in this timing exercise.
 
 \band{The half-day result changes with the time model. The endpoint grid leaves 18 experiments with both signs possible. Within-interval timing allows both signs in all 43. The one-day result is stable across these two models. Neither model estimates how responses actually occurred.}
+\newpage
+\hd{S6}{Breakdown analysis and linked check}
+\sub{Computing the breakdown gap}
+Take $D>0$. The reversal boundary $\newd=0$ gives $q_T=(D+\rho_Cq_C)/\rho_T$, so the gap $q_T-q_C$ is linear in $q_C$. Restrict $q_C$ to values for which both shares are feasible. The smallest absolute gap is zero if the gap changes sign on that interval and otherwise occurs at an endpoint. The case $D<0$ exchanges the arms. If no feasible pair reaches the boundary, the gap is infinite. Counts are integers, but relaxing them changes a share by less than one unit in $e_h$. The code compares the formula with a fine grid on 200 random problems and with the 258 cap classifications in Table S1.
+
+Under any delay, the feasible share runs from zero to $\min(e_h,y_h)/e_h$. This ignores the lower bound $r$ in (2), which can only enlarge the feasible set and make the screen more cautious.
+\sub{Responses that later entrants cannot supply}
+For a reading at time $c$ and last reading at $\ell$, at least $s(\ell)-s(c)-[n(\ell)-n(c)]$ of the responses after $c$ come from units enrolled by $c$.
+\tbl{lrrrrrrr}
+ &\multicolumn{3}{c}{Treatment}&\multicolumn{3}{c}{Control}&\\
+ID & Day $c$ & Responses & Entrants & Day $c$ & Responses & Entrants & Share\\\midrule
+\input{figures/carry}\\
+\finish
+\captionx{Table S5}{The reading $c$ with the largest certified share, by arm, for the 11 experiments where it is positive in both. Share is the smaller of the two arms.}
+\sub{Longer horizon in the linked records}
+\tbl{lrrrr}
+ & Early vs & Early vs & Day 28 vs & Increment\\
+Scenario, day 7 to day 28 & day 28 & later & later & vs later\\\midrule
+\input{figures/linked_long}\\
+\finish
+\captionx{Table S6}{Same construction as Table 5.}
+\sub{Performance of the any-delay screen}
+\tbl{llrrr}
+ & &\multicolumn{2}{c}{$\lambda=0$}&$\lambda=10\%$\\
+Days & Scenario & Settled (\%) & Wrong if settled (\%) & Settled (\%)\\\midrule
+\input{figures/screen}\\
+\finish
+\captionx{Table S7}{Simulated arms of 500,000 units, 1,000 draws in each of 48 windows. The rule sees only the margins at the two readings. Its assumption holds in the first scenario. The second already departs from it, because treatment raises late completion by 3\%.}
+
+A retail customer counts as entering at the first purchase inside a window. In the median window about three quarters of entrants had bought earlier in the records. Same-day repeat purchases are merged. Neither choice changes how the identity works, but both affect the size of the late share.
 \end{document}
