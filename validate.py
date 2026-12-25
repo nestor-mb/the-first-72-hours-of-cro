@@ -67,3 +67,18 @@ if __name__=='__main__':
     assert z.values.tolist()==[[28,0],[38,38],[38,38],[41,0],[43,43],[43,43]]
     assert not (tab('coupling').lo.eq(0)|tab('coupling').hi.eq(0)).any()
     print('Revision 1.1 regression checks passed.')
+
+if __name__=='__main__':
+    b=tab('breakdown');q=pd.read_csv('results/robust.csv');c=tab('carryover').pivot(index='id',columns='arm',values='share').min(axis=1)
+    assert (b.sign==b.g).sum()==29 and (b.z14.abs()>1.96).sum()==9 and round(b.overlap_match.sum(),1)==29.2
+    assert q.settled.tolist()==[24,20,16,7,5,9,6,3,1,0] and q.match.tolist()==[18,16,13,6,5,7,6,3,1,0]
+    assert (c>0).sum()==11 and (c>.8).sum()==3 and b.r.max()<.9
+    assert b.gap_one_bp.quantile([.25,.5,.75]).round(1).tolist()==[1.8,5.4,23.8] and round(b.gap_any_bp.median(),1)==4.6
+    w=pd.read_csv('results/linked_windows.csv');m=w.groupby('d').share_from_earlier.median()
+    assert w.groupby('d').size().tolist()==[48,48] and m.round(2).tolist()==[.56,.54]
+    l=pd.read_csv('results/linked.csv').query("d==3").set_index('scenario')
+    assert l.loc['No effect',['early_cum','early_new','settled_0','wrong_0']].round(1).tolist()==[57.7,49.8,4.8,2.2]
+    assert l.loc['Same effect, all entrants',['settled_0','wrong_0']].round(1).tolist()==[98.7,.4]
+    assert l.loc['Effect reverses for later entrants',['early_cum','early_new','wrong_0']].round(1).tolist()==[74.8,11.9,89.4]
+    assert l.loc['Treatment also speeds up responses',['inc_new','wrong_0']].round(1).tolist()==[.5,99.4]
+    print('Version 2.0 checks passed.')

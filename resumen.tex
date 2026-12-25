@@ -1,31 +1,29 @@
 \input{style}
 \newcommand{\kind}{PREPRINT}
 \hypersetup{pdftitle={Qué puede anticipar el tercer día de un experimento}}
-\fancyhead[R]{\sffamily\footnotesize\color{slate}18 de diciembre de 2026}
+\fancyhead[R]{\sffamily\footnotesize\color{slate}25 de diciembre de 2026}
 \fancyfoot[L]{\sffamily\footnotesize\color{slate}Resumen ejecutivo \quad · \quad Documento de trabajo sin revisión externa}
 \begin{document}
 {\sffamily\fontsize{23}{26}\selectfont\bfseries\color{ink}¿Se mantiene el resultado del día 3 entre los usuarios que llegan después?\par}
-{\sffamily\large\color{teal}Lo que podemos comprobar en 43 experimentos de ASOS\par}
+{\sffamily\large\color{teal}Lo que muestran 43 experimentos de ASOS y un contraste con datos enlazados\par}
 \creditline
 \sub{La respuesta depende de a quién midamos}
-En 36 de las 43 pruebas, la diferencia entre tratamiento y control mantuvo su signo entre la primera lectura y la del día 14. La primera lectura se hizo a las 60 horas en 19 pruebas y a las 72 horas en 24. Los dos informes acumulados incluyen a parte de las mismas personas.
+En 36 de las 43 pruebas, la diferencia entre tratamiento y control mantuvo su signo entre la primera lectura y la del día 14. La primera lectura se hizo a las 60 horas en 19 pruebas y a las 72 horas en 24. Solo por compartir participantes cabría esperar unas 29 coincidencias aunque no hubiera ningún efecto. Los dos informes acumulados incluyen a parte de las mismas personas.
 
 Imaginemos que una persona entra el día 2 y responde el día 6. Su respuesta aparece después del pronóstico del día 3, aunque ya estaba en el experimento. Al restar los totales del panel mezclamos estas respuestas con las de los usuarios nuevos.
-\sub{El hallazgo y su principal objeción}
-Reconstruimos dos historias por prueba que reproducen todas las lecturas hasta el horizonte de dos semanas. En una, el tratamiento registra una tasa superior entre quienes entraron después del corte. En la otra, la tasa es inferior. Basta permitir hasta un día entre las lecturas asignadas de entrada y primera respuesta y que cada brazo pueda distribuir las respuestas por separado.
-
-¿Qué pasa si exigimos que ambos brazos se parezcan? Limitamos la diferencia entre los porcentajes de pendientes del día 3 que responden antes del cierre. Los límites son escenarios exploratorios. Desconocemos la diferencia real.
-\tbl{lrrr}
-Diferencia máxima & Coinciden & Difieren & Ambos signos posibles\\\midrule
-0,01 puntos porcentuales & 26 & 8 & 9\\
-0,10 puntos porcentuales & 14 & 1 & 28\\
-1,00 punto porcentual & 4 & 0 & 39\\
-Sin límite entre brazos & 0 & 0 & 43\\
+\sub{¿Cuánto tendrían que diferir los grupos?}
+Los totales de ASOS admiten ambos signos entre los nuevos en las 43 pruebas, con demoras de hasta un día. Pero eso exige historias muy desiguales. Por eso calculamos la \emph{brecha de ruptura}: la menor diferencia entre grupos, en el porcentaje de pendientes que responde después del corte, capaz de invertir el signo que sugiere el panel. La mediana es de 5,4 puntos básicos.
+\tbl{lrr}
+Cambio relativo que causa el tratamiento & Demora máxima & Cualquier\\
+en las respuestas tardías & de un día & demora\\\midrule
+Ninguno, solo azar & 24 & 9\\
+Hasta un 1\,\% & 20 & 6\\
+Hasta un 5\,\% & 7 & 1\\
+Hasta un 10\,\% & 5 & 0\\
 \finish
-\captionx{Cómo leer la tabla}{Las primeras dos columnas numéricas cuentan las pruebas cuya dirección queda determinada respecto al pronóstico inicial. Cada fila incluye las mismas 43 pruebas.}
-\textbf{Importa el tamaño de la diferencia.} En el escenario de 0,10 puntos entre las tasas de respuesta de los pendientes, 28 pruebas admiten ambos signos entre los nuevos. Ninguna permite a la vez un resultado de al menos $+0{,}10$ y otro de como máximo $-0{,}10$ puntos en esa cohorte. Los dos umbrales son ilustrativos y se refieren a poblaciones distintas.
-
-Si también exigimos reproducir todas las lecturas posteriores al día 14, cinco pruebas contradicen la restricción de un día. En las otras 38 siguen siendo posibles ambos signos sin límite entre brazos. El archivo anonimizado no nos permite estimar demoras individuales ni traducir la dirección de la métrica a ingresos.
-\band{\textbf{Recomendación para los equipos de experimentación.} Guardar la predicción al realizarla. Al cierre, contar por brazo cuántos usuarios que estaban pendientes en el corte respondieron por primera vez después. Restar esa cifra de las respuestas adicionales permite medir a los nuevos. Estos datos no justifican detener automáticamente las pruebas a las 72 horas.}
-{\footnotesize Fuente. Liu, Cardoso, Couturier y McCoy, \href{https://doi.org/10.17605/osf.io/64jsb}{ASOS Digital Experiments Dataset}, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Cálculos propios. Una unidad de negocio, métrica binaria 1 y horizonte común.}
+\captionx{Cómo leer la tabla}{Pruebas, de 43, cuyo signo entre los nuevos queda determinado bajo cada supuesto. ASOS no permite saber qué supuesto es cierto. En 11 pruebas, algunas respuestas tardías proceden necesariamente de personas que ya estaban dentro.}
+\sub{Qué enseñan los datos enlazados}
+En las compras de otro comercio sí conocemos la fecha de entrada y la de respuesta. En la ventana mediana, el 56\,\% de las respuestas añadidas entre los días 3 y 14 venía de clientes que ya habían entrado. Al simular los grupos sobre esos datos, los signos inicial y acumulado coinciden en el 58\,\% de los casos sin ningún efecto, mientras que el signo inicial acierta con los nuevos la mitad de las veces. Si el tratamiento acelera las respuestas, el incremento del panel señala el signo equivocado en más del 99\,\% de los casos.
+\band{\textbf{Recomendación para los equipos de experimentación.} Guardar la predicción al realizarla. Al cierre, contar por grupo cuántos usuarios pendientes en el corte respondieron por primera vez después. Con datos por usuario basta filtrar por fecha de entrada. Si solo quedan totales, publicar el incremento junto a su brecha de ruptura y el supuesto sobre las demoras. Estos datos no justifican detener las pruebas a las 72 horas.}
+{\footnotesize Fuente. Liu, Cardoso, Couturier y McCoy, \href{https://doi.org/10.17605/osf.io/64jsb}{ASOS Digital Experiments Dataset}, \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}. Chen, \href{https://doi.org/10.24432/C5BW33}{Online Retail}, UCI, CC BY 4.0. Cálculos propios. Los grupos y efectos del segundo análisis son simulados.}
 \end{document}
